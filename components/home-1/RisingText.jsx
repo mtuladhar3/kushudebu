@@ -11,18 +11,29 @@ export default function RisingText({ as: Heading = "h2", className = "", childre
   const ref = useRef(null);
 
   useGSAP(
-    () => {
+    (context, contextSafe) => {
       gsap.matchMedia().add(MOTION_OK, () => {
-        const split = SplitText.create(ref.current, { type: "words,chars" });
-        gsap.from(split.chars, {
-          y: "0.7em",
-          autoAlpha: 0,
-          duration: 0.6,
-          stagger: 0.022,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ref.current, start: "top 88%", once: true },
+        let split;
+        // Splitting text forces the page to be measured again, so it waits until the
+        // heading is actually on screen rather than doing every heading on page load.
+        const animate = contextSafe(() => {
+          split = SplitText.create(ref.current, { type: "words,chars" });
+          gsap.from(split.chars, { y: "0.7em", autoAlpha: 0, duration: 0.6, stagger: 0.022, ease: "power3.out" });
         });
-        return () => split.revert();
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return;
+            observer.disconnect();
+            animate();
+          },
+          { rootMargin: "0px 0px -12% 0px" }
+        );
+        observer.observe(ref.current);
+
+        return () => {
+          observer.disconnect();
+          split?.revert();
+        };
       });
     },
     { scope: ref }

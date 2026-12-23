@@ -29,7 +29,7 @@ export default function Hero() {
       <div className="relative mx-auto flex min-h-[calc(100svh-6.5rem)] max-w-[1776px] flex-col justify-end overflow-hidden rounded-2xl p-5 pt-32 text-white sm:p-9 lg:min-h-[max(36rem,calc(100svh-6.5rem))]">
         {/* The photo is enlarged from a small file: replace it with an original 2000px wide or more */}
         <div data-bg className="absolute -inset-y-[6%] inset-x-0">
-          <Image src="/images/dummy/hero/team.jpg" alt="Volunteers and staff at a community health camp" fill sizes="100vw" preload className="object-cover object-[45%_50%]" />
+          <Image src="/images/dummy/hero/team.jpg" alt="Volunteers and staff at a community health camp" fill sizes="100vw" preload fetchPriority="high" quality={60} className="object-cover object-[45%_50%]" />
         </div>
         <div className="absolute inset-0 bg-black/50" />
 
