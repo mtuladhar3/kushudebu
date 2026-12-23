@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Change the site colours here */
+@theme inline {
+  --color-deep: #10283f;
+  --color-accent: #b0452f;
+  --color-cream: #f4eee1;
+  --color-line: #ddd6c6;
+  --color-muted: #4f5b66;
+  /* From the logo, used on the home page */
+  --color-brand: #2a2d73;
+  --color-brand-red: #c53732;
+  --color-brand-sky: #00a1d8;
+  --color-mist: #f3f5fa;
+  --color-edge: #dde1ee;
+  --font-sans: var(--font-geist);
+  --font-note: var(--font-baskerville);
+  --font-display: var(--font-inter-tight);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-deep);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.home-1 :is(h1, h2, h3) {
+  letter-spacing: -0.015em;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* The page behind the mobile menu drawer should not scroll */
+html:has(#home1-mobile-menu[open]) {
+  overflow: hidden;
+}
